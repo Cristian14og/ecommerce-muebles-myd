@@ -1,0 +1,249 @@
+/*
+ * ARCHIVO: assets/css/carrito.css
+ * ---------------------------------
+ * Estilos específicos para la página del carrito (carrito.html).
+ * Hereda los estilos globales de styles.css.
+ */
+
+.cart-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+.cart-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.cart-header h2 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+}
+
+/* Pasos del Carrito */
+.cart-steps {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #999; /* Color inactivo */
+    font-weight: 600;
+}
+
+.step i {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.step.active {
+    color: var(--primary-color); /* Color activo */
+}
+
+/* Mensaje de Carrito Vacío */
+.cart-empty {
+    text-align: center;
+    padding: 60px 20px;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+}
+
+.cart-empty h3 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.cart-empty p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+/* No es necesario estilizar .btn.primary-btn, ya viene de styles.css */
+
+
+/* Contenido del Carrito (Grid) */
+.cart-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+/* Lista de Ítems (Lado Izquierdo) */
+.cart-items {
+    border-top: 1px solid var(--border-color);
+}
+
+/* Ítem Individual (Clase generada por JS) */
+.cart-item {
+    display: flex;
+    gap: 20px;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border-color);
+    align-items: center;
+}
+
+.cart-item img { /* Asumiendo que añadirás una imagen */
+    width: 120px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.item-info {
+    flex-grow: 1;
+}
+
+.item-info h4 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.item-info .price {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.item-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-controls input[type="number"] {
+    width: 60px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.item-controls .btn { /* Para el botón 'Eliminar' */
+    padding: 8px 12px;
+    background-color: #e74c3c; /* Color rojo para eliminar */
+    color: white;
+}
+.item-controls .btn:hover {
+    background-color: #c0392b;
+}
+
+
+/* Resumen del Pedido (Lado Derecho) */
+.cart-summary {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    position: sticky; /* Se mantiene visible al hacer scroll */
+    top: 100px; /* Ajustar según altura del header */
+    height: fit-content;
+}
+
+.cart-summary h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.summary-item span:last-child {
+    font-weight: 600;
+    color: #333;
+}
+
+.summary-item.total {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    margin-top: 10px;
+}
+
+.summary-item.total span:last-child {
+    color: var(--primary-color);
+}
+
+
+/* Cupón */
+.coupon-section {
+    margin: 25px 0;
+    display: flex;
+    gap: 10px;
+}
+
+.coupon-section input {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.coupon-section .btn {
+    padding: 0 20px;
+    background-color: var(--secondary-color); /* Usa color secundario */
+}
+.coupon-section .btn:hover {
+    background-color: var(--primary-color);
+}
+
+/* Botón Checkout */
+.btn-checkout {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+/* Seguir comprando */
+.cart-summary .text-btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+}
+
+
+/* Responsive para el Carrito */
+@media (max-width: 992px) {
+    .cart-content {
+        grid-template-columns: 1fr; /* Una sola columna en tablets */
+    }
+    
+    .cart-summary {
+        position: static; /* Quitar sticky en móvil */
+        margin-top: 30px;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .item-controls {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito de Compras | M&D Hijos Del Rey</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="cart-page">
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="nav-full">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html"><i class="fas fa-user"></i></a>
+                <a href="carrito.html"><i class="fas fa-shopping-cart"></i></a>
+                <a href="cotizar.html"><i class="fas fa-pencil-ruler"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-container">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <div class="cart-steps">
+                <div class="step active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Carrito</span>
+                </div>
+                <div class="step">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Envío</span>
+                </div>
+                <div class="step">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Pago</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="cart-empty-message" class="cart-empty">
+            <h3>Tu Carrito está Vacío</h3>
+            <p>Parece que aún no has añadido ningún mueble. ¡Explora nuestro catálogo para encontrar el ideal para ti!</p>
+            <a href="catalogo.html" class="btn primary-btn">IR AL CATÁLOGO</a>
+        </div>
+
+        <div id="cart-content" class="cart-content" style="display: none;">
+            <div class="cart-items" id="cart-items">
+                <!-- Los items se cargarán dinámicamente -->
+            </div>
+
+            <div class="cart-summary">
+                <h3>Resumen del Pedido</h3>
+                <div class="summary-item">
+                    <span>Subtotal</span>
+                    <span id="subtotal">$0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Envío</span>
+                    <span id="shipping">Calculado en el siguiente paso</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total</span>
+                    <span id="cart-total">$0</span>
+                </div>
+
+                <div class="coupon-section">
+                    <input type="text" placeholder="Código de descuento" id="coupon-code">
+                    <button class="btn secondary-btn" onclick="aplicarCupon()">Aplicar</button>
+                </div>
+
+                <button class="btn primary-btn btn-checkout" onclick="procederAlPago()">Proceder al Pago</button>
+                <a href="catalogo.html" class="btn text-btn">
+                    <i class="fas fa-arrow-left"></i> Seguir Comprando
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- AQUI EL FOOTER  -->
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <img src="assets/imagenes/logo/logo.png" alt="Logo M&D Hijos Del Rey" style="height: 150px; margin-bottom: 10px;">
+        <p>Artesanía y tradición en cada mueble hecho a mano en Sampués, Sucre.</p>
+        <div class="social-links">
+          <p>Síguenos:</p>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>HORARIOS</h3>
+        <p><strong>Lunes a Sábado:</strong><br>08:00am - 6:00pm</p>
+        <p><strong>Domingos y Festivos:</strong><br>09:00am - 04:00pm</p>
+      </div>
+      <div class="footer-col">
+        <h3>UBICACIÓN</h3>
+        <p>Calle Principal #25-36<br>Sampués - Sucre, Colombia</p>
+        <a href="#" class="map-link"><i class="fas fa-map-marker-alt"></i> Ver en mapa</a>
+      </div>
+      <div class="footer-col">
+        <h3>CONTÁCTANOS</h3>
+        <p><i class="fas fa-phone"></i> +57 300 123 4567</p>
+        <p><i class="fas fa-phone"></i> +57 312 445 5667</p>
+        <p><i class="fas fa-envelope"></i> info@M&DHijosDelRey.com</p>
+      </div>
+      
+    <div class="footer-col" style="grid-column: span 5;">
+      <h3>SUSCRÍBETE</h3>
+      <p>Recibe nuestras promociones directo en tu correo.</p>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Email">
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2025 M&D Hijos Del Rey. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/573244259132" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/carrito.js"></script>
+
+<!-- Notificación Toast para productos agregados al carrito -->
+<div id="toast-notification" class="toast-hidden"></div>
+
+</body>
+</html>
