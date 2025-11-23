@@ -1,25 +1,26 @@
-# CakePHP 3
+# Archivos del sistema
+.DS_Store
+Thumbs.db
 
-/vendor/*
-/config/app.php
+# Carpetas de editores
+.vscode/
+.idea/
 
-/tmp/cache/models/*
-!/tmp/cache/models/empty
-/tmp/cache/persistent/*
-!/tmp/cache/persistent/empty
-/tmp/cache/views/*
-!/tmp/cache/views/empty
-/tmp/sessions/*
-!/tmp/sessions/empty
-/tmp/tests/*
-!/tmp/tests/empty
+# Archivos de entorno (si los usas)
+.env
+.env.*
 
-/logs/*
-!/logs/empty
+# Cachés
+cache/
+tmp/
 
-# CakePHP 2
+# Logs del servidor
+*.log
 
-/app/tmp/*
-/app/Config/core.php
-/app/Config/database.php
-/vendors/*
+# Node.js (si algún día usas npm)
+node_modules/
+
+# Composer (si algún día usas PHP con composer)
+vendor/
+
+# NO IGNORAR NADA MÁS
